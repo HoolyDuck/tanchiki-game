@@ -14,12 +14,11 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
-    "@types/three": "^0.187.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "wrangler": "^4.173.1"
   },
   "dependencies": {
-    "three": "^0.187.0"
+    "phaser": "^4.3.0"
   }
 }
