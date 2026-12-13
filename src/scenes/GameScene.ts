@@ -14,7 +14,7 @@ import {
 } from '../game/entities';
 import { propDir, readLevel, type Cell, type LevelData } from '../game/level';
 
-export const HUD_HEIGHT = 32;
+export const HUD_HEIGHT = 52;
 
 type Weapon = 'bullet' | 'explosive';
 type State = 'playing' | 'won' | 'lost';
@@ -23,8 +23,14 @@ const DEPTH = { pads: 2, props: 3, hull: 4, turret: 5, shots: 6, blast: 7, hud: 
 const SUBSTEP = 8; // max pixels a shot moves before its collision check
 const HIT_HALF = 13; // half-size of a tank's hit box in pixels
 
-const MOVE_KEYS: Record<string, Dir> = { W: 'up', A: 'left', S: 'down', D: 'right' };
-const AIM_KEYS: Record<string, Dir> = { UP: 'up', LEFT: 'left', DOWN: 'down', RIGHT: 'right' };
+// WASD and the arrow keys both drive. The barrel always points where the tank faces.
+const MOVE_KEYS: Record<string, Dir> = {
+  W: 'up', A: 'left', S: 'down', D: 'right',
+  UP: 'up', LEFT: 'left', DOWN: 'down', RIGHT: 'right',
+};
+const FIRE_KEYS = ['SPACE', 'ENTER'];
+const CONTROLS_HELP =
+  'Move WASD/arrows (tap turns)  Fire Space/Enter/click  Weapon Q/1/2  Mine E  Restart R';
 
 export class GameScene extends Phaser.Scene {
   level!: LevelData;
@@ -46,9 +52,13 @@ export class GameScene extends Phaser.Scene {
   private firstGid = 1;
   private blasts: { x: number; y: number; delay: number }[] = [];
   private cooldowns = { bullet: 0, explosive: 0, mine: 0 };
-  private heldMoves: Dir[] = [];
-  private tapMove: Dir | undefined;
-  private aimKeys!: Record<Dir, Phaser.Input.Keyboard.Key>;
+  /** Move keys held down, oldest first: the last one wins. Two keys can share a direction. */
+  private heldMoves: { code: string; dir: Dir }[] = [];
+  /** Latest direction pressed and not yet acted on, so a quick tap mid-slide is never lost. */
+  private queuedMove: Dir | undefined;
+  /** Counts down after a turn in place; the tank drives on only if the key is still held. */
+  private turnHold = 0;
+  private fireKeys: Phaser.Input.Keyboard.Key[] = [];
   private hud!: Phaser.GameObjects.Text;
 
   constructor() {
@@ -68,7 +78,8 @@ export class GameScene extends Phaser.Scene {
     this.switches = [];
     this.blasts = [];
     this.heldMoves = [];
-    this.tapMove = undefined;
+    this.queuedMove = undefined;
+    this.turnHold = 0;
     this.cooldowns = { bullet: 0, explosive: 0, mine: 0 };
   }
 
@@ -89,6 +100,9 @@ export class GameScene extends Phaser.Scene {
 
     this.hud = this.add
       .text(8, map.heightInPixels + 8, '', { fontFamily: 'monospace', fontSize: '14px', color: '#e6efe0' })
+      .setDepth(DEPTH.hud);
+    this.add
+      .text(8, map.heightInPixels + 30, CONTROLS_HELP, { fontFamily: 'monospace', fontSize: '12px', color: '#8fa38a' })
       .setDepth(DEPTH.hud);
     this.updateHud();
   }
@@ -161,28 +175,40 @@ export class GameScene extends Phaser.Scene {
 
   private setupInput(): void {
     const kb = this.input.keyboard!;
+    // Key events are queued and replayed in order each frame, so a press and release
+    // inside one frame still both arrive.
     for (const [code, dir] of Object.entries(MOVE_KEYS)) {
       const key = kb.addKey(code);
       key.on('down', () => {
-        this.heldMoves = this.heldMoves.filter((d) => d !== dir);
-        this.heldMoves.push(dir);
-        this.tapMove = dir;
+        this.heldMoves = this.heldMoves.filter((h) => h.code !== code);
+        this.heldMoves.push({ code, dir });
+        this.queuedMove = dir;
       });
       key.on('up', () => {
-        this.heldMoves = this.heldMoves.filter((d) => d !== dir);
+        this.heldMoves = this.heldMoves.filter((h) => h.code !== code);
       });
     }
-    const aim = {} as Record<Dir, Phaser.Input.Keyboard.Key>;
-    for (const [code, dir] of Object.entries(AIM_KEYS)) {
+    this.fireKeys = FIRE_KEYS.map((code) => {
       const key = kb.addKey(code);
-      aim[dir] = key;
-      key.on('down', () => this.onAimPressed(dir));
-    }
-    this.aimKeys = aim;
+      key.on('down', () => this.tryFire());
+      return key;
+    });
+    this.input.on('pointerdown', (ptr: Phaser.Input.Pointer) => {
+      if (ptr.leftButtonDown()) this.tryFire();
+    });
     kb.addKey('ONE').on('down', () => this.selectWeapon('bullet'));
     kb.addKey('TWO').on('down', () => this.selectWeapon('explosive'));
-    kb.addKey('SPACE').on('down', () => this.dropMine());
+    kb.addKey('Q').on('down', () => this.selectWeapon(this.weapon === 'bullet' ? 'explosive' : 'bullet'));
+    kb.addKey('E').on('down', () => this.dropMine());
     kb.addKey('R').on('down', () => this.scene.restart({ level: this.levelKey }));
+
+    // Alt-tabbing away swallows key-up events; forget held keys so the tank doesn't drive on alone.
+    const forget = () => {
+      this.heldMoves = [];
+      this.queuedMove = undefined;
+    };
+    this.game.events.on(Phaser.Core.Events.BLUR, forget);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.game.events.off(Phaser.Core.Events.BLUR, forget));
   }
 
   // ---------- frame ----------
@@ -212,26 +238,68 @@ export class GameScene extends Phaser.Scene {
       p.turret.setAlpha(visible ? 1 : 0.35);
     }
 
-    // Holding an arrow keeps firing bullets (the current aim wins ties);
-    // explosives fire once per press, from onAimPressed.
-    if (this.weapon === 'bullet') {
-      if (this.aimKeys[p.aim].isDown) this.tryFire(p.aim);
-      else {
-        const held = DIRS.find((d) => this.aimKeys[d].isDown);
-        if (held) this.tryFire(held);
-      }
+    // Holding a fire key or the mouse button keeps firing bullets; explosives fire once per press.
+    if (this.weapon === 'bullet' && (this.fireKeys.some((k) => k.isDown) || this.input.activePointer.leftButtonDown())) {
+      this.tryFire();
     }
 
-    this.stepMovement(p, dt, this.nextPlayerMove);
+    this.drivePlayer(p, dt);
     p.sync();
   }
 
-  /** Last held WASD key, or a tap that was released before the frame saw it. */
-  private nextPlayerMove = (): Dir | undefined => {
-    const dir = this.heldMoves[this.heldMoves.length - 1] ?? this.tapMove;
-    this.tapMove = undefined;
-    return dir;
-  };
+  private heldMove(): Dir | undefined {
+    return this.heldMoves[this.heldMoves.length - 1]?.dir;
+  }
+
+  /**
+   * The player's driving. A press is queued and acted on at the next decision point (now if
+   * stopped, on arriving at the next tile if sliding), and it beats keys that were already held,
+   * so quick WASD circles never drop a key. Stopped: a press of a new direction turns in place;
+   * holding it for PLAYER.turnHold drives on. Sliding: pressing the opposite way U-turns at once.
+   */
+  private drivePlayer(p: Tank, dt: number): void {
+    if (p.moving) {
+      if (this.queuedMove === OPPOSITE[p.facing]) {
+        p.reverse();
+        this.queuedMove = undefined;
+      }
+      p.progress += dt / p.moveTime;
+      if (p.progress < 1) return;
+      const extra = p.progress - 1;
+      p.arrive();
+      this.onArrive(p);
+      if (!p.alive || this.state !== 'playing') return;
+      const dir = this.queuedMove ?? this.heldMove();
+      this.queuedMove = undefined;
+      if (!dir) return;
+      // Already rolling, so a turn here keeps the tank moving: no pause at corners.
+      if (this.tryStartMove(p, dir)) p.progress = Math.min(extra, 0.99);
+      else p.turn(dir); // bump: face the wall
+      return;
+    }
+
+    const queued = this.queuedMove;
+    if (queued && queued !== p.facing) {
+      this.queuedMove = undefined;
+      p.turn(queued);
+      this.turnHold = PLAYER.turnHold;
+      return;
+    }
+    if (this.turnHold > 0) {
+      this.turnHold -= dt;
+      if (this.turnHold > 0) return; // a press straight ahead stays queued until the turn settles
+    }
+    this.queuedMove = undefined;
+    // A press straight ahead drives at once, even if it was already released (a one-tile tap).
+    const dir = queued ?? this.heldMove();
+    if (!dir) return;
+    if (dir !== p.facing) {
+      p.turn(dir);
+      this.turnHold = PLAYER.turnHold;
+    } else {
+      this.tryStartMove(p, dir);
+    }
+  }
 
   /**
    * Slides a tank between tiles. When it arrives and still wants to move, the leftover
@@ -267,20 +335,15 @@ export class GameScene extends Phaser.Scene {
     if (t.role === 'player' && t.tx === this.exit.x && t.ty === this.exit.y) this.finish('won');
   }
 
-  private onAimPressed(dir: Dir): void {
-    if (this.state !== 'playing' || !this.player.alive) return;
-    this.player.setAim(dir);
-    this.player.sync();
-    this.tryFire(dir);
-  }
-
   private selectWeapon(w: Weapon): void {
     this.weapon = w;
   }
 
-  private tryFire(dir: Dir): void {
+  /** Fires the selected weapon where the tank faces, from its current pixel position. */
+  private tryFire(): void {
     const p = this.player;
-    p.setAim(dir);
+    if (this.state !== 'playing' || !p.alive) return;
+    const dir = p.facing;
     if (this.weapon === 'bullet') {
       if (this.cooldowns.bullet > 0) return;
       this.cooldowns.bullet = WEAPONS.bullet.cooldown;
@@ -325,7 +388,7 @@ export class GameScene extends Phaser.Scene {
       this.flash(e, Math.floor(e.tellTimer * 20) % 2 === 0);
       if (e.tellTimer < 0) {
         this.flash(e, false);
-        this.spawnShot('enemy', e, e.aim);
+        this.spawnShot('enemy', e, e.facing);
         e.cooldown = e.role === 'turret' ? ENEMIES.turret.fireInterval : ENEMIES.patroller.fireCooldown;
       }
       e.sync();
@@ -338,12 +401,10 @@ export class GameScene extends Phaser.Scene {
     } else if (e.role === 'patroller') {
       // One rule: drives back and forth on its line; fires when the player is ahead in plain sight.
       if (!e.moving && e.cooldown <= 0 && this.playerInSight(e)) {
-        e.aim = e.facing;
         e.tellTimer = ENEMIES.patroller.tell;
       } else {
         this.stepMovement(e, dt, () => this.patrolDir(e));
       }
-      e.aim = e.facing;
     }
     e.sync();
   }
@@ -638,7 +699,7 @@ export class GameScene extends Phaser.Scene {
     this.hud.setText(
       `HP ${'■'.repeat(Math.max(p.hp, 0))}${'□'.repeat(PLAYER.hp - Math.max(p.hp, 0))}` +
         `   ${sel('bullet')}1 Bullet  ${sel('explosive')}2 Explosive x${this.ammo.explosive}` +
-        `   Space Mine x${this.ammo.mines}` +
+        `   E Mine x${this.ammo.mines}` +
         `   ${this.elapsed.toFixed(1)}s / par ${this.level.parTime}s`,
     );
   }
@@ -648,7 +709,7 @@ export class GameScene extends Phaser.Scene {
     return {
       state: this.state,
       time: Number(this.elapsed.toFixed(2)),
-      player: { x: this.player.tx, y: this.player.ty, hp: this.player.hp, facing: this.player.facing, aim: this.player.aim },
+      player: { x: this.player.tx, y: this.player.ty, hp: this.player.hp, facing: this.player.facing, moving: this.player.moving },
       ammo: { ...this.ammo },
       weapon: this.weapon,
       enemies: this.enemies.map((e) => ({ role: e.role, x: e.tx, y: e.ty, hp: e.hp })),
