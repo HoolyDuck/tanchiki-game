@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { AUTOTILE, LAYERS, SPRITE_TINT, TEX, TILE, TILESET, type TexKey } from '../assets';
+import { AUTOTILE, LAYERS, TEX, TILE, TILESET, type TexKey } from '../assets';
 import { ENEMIES, EXPLOSION, PLAYER, WEAPONS } from '../data/tuning';
 import { DIRS, DX, DY, OPPOSITE, type Dir } from '../game/dir';
 import {
@@ -96,11 +96,8 @@ export class GameScene extends Phaser.Scene {
   // ---------- setup ----------
 
   private spawnAll(): void {
-    const img = (x: number, y: number, key: TexKey, depth: number) => {
-      const image = this.add.image(center(x), center(y), key).setDepth(depth);
-      const tint = SPRITE_TINT[key];
-      return tint === undefined ? image : image.setTint(tint);
-    };
+    const img = (x: number, y: number, key: TexKey, depth: number) =>
+      this.add.image(center(x), center(y), key).setDepth(depth);
 
     for (const s of this.level.spawns) {
       switch (s.type) {
@@ -463,12 +460,16 @@ export class GameScene extends Phaser.Scene {
   }
 
   private updateMines(dt: number): void {
+    const lit = Math.floor(this.elapsed / WEAPONS.mine.blink) % 2 === 0;
     for (const m of this.mines) {
       if (m.armTimer > 0) {
         m.armTimer -= dt;
         if (m.armTimer <= 0) m.sprite.setAlpha(1);
         continue;
       }
+      // Armed mines blink between their two frames.
+      const key = m.side === 'player' ? (lit ? TEX.mineLit : TEX.mine) : lit ? TEX.enemyMineLit : TEX.enemyMine;
+      if (m.sprite.texture.key !== key) m.sprite.setTexture(key);
       // Only a tank of the other side sets it off, and only that tank is hurt.
       const victim =
         m.side === 'player'

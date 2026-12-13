@@ -18,7 +18,7 @@ Everything here is served as-is from the site root (`/assets/...`). The art is t
   | 48-63, 64-79 | water, ice: base + mask (no rules yet: act as steel) | water / ice |
 
   mask adds 1 for the same terrain above, 2 right, 4 below, 8 left. In Tiled, paint walls with the terrain brush (Terrain Sets panel) and it picks the joined tiles. When a brick breaks, the game re-joins its neighbours using the bases in `AUTOTILE` (`src/assets.ts`).
-- **Sprites** `sprites/` (transparent, facing up, centred) are listed in `FILES.sprites` in `src/assets.ts` under their `TEX` key; a key with no file falls back to a generated placeholder. The enemy mine borrows `mine.png` with a red tint (`SPRITE_TINT`) until it has its own image. Extras in `sprites/` not used yet: second tread frames (`*-hull-2.png`), heavy and ally tanks, `enemy-gun.png`, `mine-lit.png`, `tank-shadow.png`, `blast-sheet.png` (6 frames of 96 px).
+- **Sprites** `sprites/` (transparent, facing up, centred) are listed in `FILES.sprites` in `src/assets.ts` under their `TEX` key; a key with no file falls back to a generated placeholder. Extras in `sprites/` not used yet: second tread frames (`*-hull-2.png`), heavy and ally tanks, `enemy-gun.png`, `tank-shadow.png`, `blast-sheet.png` (6 frames of 96 px).
 
 ## Maps (`maps/*.json`)
 

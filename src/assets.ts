@@ -31,6 +31,8 @@ export const TEX = {
   exit: 'exit',
   mine: 'mine',
   enemyMine: 'enemy-mine',
+  mineLit: 'mine-lit', // blink frame of an armed mine
+  enemyMineLit: 'enemy-mine-lit',
   bullet: 'bullet',
   shell: 'shell',
   enemyBullet: 'enemy-bullet',
@@ -61,18 +63,14 @@ export const FILES = {
     [TEX.switchOn]: 'assets/sprites/switch-on.png',
     [TEX.exit]: 'assets/sprites/exit.png',
     [TEX.mine]: 'assets/sprites/mine.png',
-    // No enemy-mine image yet: the mine image, tinted red (SPRITE_TINT) as enemies are red.
-    [TEX.enemyMine]: 'assets/sprites/mine.png',
+    [TEX.mineLit]: 'assets/sprites/mine-lit.png',
+    [TEX.enemyMine]: 'assets/sprites/enemy-mine.png',
+    [TEX.enemyMineLit]: 'assets/sprites/enemy-mine-lit.png',
     [TEX.bullet]: 'assets/sprites/bullet.png', // 8 x 8
     [TEX.shell]: 'assets/sprites/shell.png', // 12 x 12
     [TEX.enemyBullet]: 'assets/sprites/enemy-bullet.png', // 8 x 8
     [TEX.blast]: 'assets/sprites/blast.png', // 96 x 96
   } as Partial<Record<TexKey, string>>,
-};
-
-/** Tint applied wherever a texture is used, for keys that borrow another sprite's image. */
-export const SPRITE_TINT: Partial<Record<TexKey, number>> = {
-  [TEX.enemyMine]: 0xff5a4a,
 };
 
 /**
@@ -156,6 +154,8 @@ export function makePlaceholderTextures(scene: Phaser.Scene): void {
     g.fillStyle(0xff4030).fillCircle(16, 16, 3);
     g.lineStyle(1, 0xff4030, 0.7).strokeCircle(16, 16, 10);
   });
+  draw(TEX.mineLit, TILE, TILE, (g) => g.fillStyle(0x2e2e26).fillCircle(16, 16, 8).fillStyle(0xfff080).fillCircle(16, 16, 4));
+  draw(TEX.enemyMineLit, TILE, TILE, (g) => g.fillStyle(0x2e2622).fillCircle(16, 16, 8).fillStyle(0xff9080).fillCircle(16, 16, 4));
   draw(TEX.bullet, 8, 8, (g) => g.fillStyle(0xfff2a0).fillCircle(4, 4, 3));
   draw(TEX.shell, 12, 12, (g) => g.fillStyle(0xff9a30).fillCircle(6, 6, 5).lineStyle(1, 0x5a2a00).strokeCircle(6, 6, 5));
   draw(TEX.enemyBullet, 8, 8, (g) => g.fillStyle(0xff5a5a).fillCircle(4, 4, 3));
