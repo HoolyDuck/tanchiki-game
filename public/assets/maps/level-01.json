@@ -45,11 +45,16 @@
     1,
     1,
     1,
+    5,
     1,
     1,
+    6,
+    4,
     1,
     1,
+    4,
     1,
+    4,
     1,
     1,
     1,
@@ -58,95 +63,161 @@
     1,
     1,
     1,
+    4,
     1,
     1,
+    6,
+    4,
     1,
     1,
+    5,
+    5,
+    4,
     1,
+    4,
+    4,
     1,
     1,
     1,
     1,
+    4,
+    6,
     1,
     1,
     1,
     1,
+    4,
     1,
+    4,
     1,
+    4,
+    6,
+    5,
     1,
     1,
+    4,
+    4,
+    5,
     1,
     1,
     1,
+    4,
+    5,
     1,
+    4,
     1,
+    4,
     1,
     1,
+    5,
+    4,
     1,
+    6,
     1,
     1,
+    4,
     1,
     1,
     1,
     1,
+    6,
     1,
+    5,
+    6,
     1,
     1,
+    4,
     1,
+    4,
     1,
     1,
+    5,
     1,
     1,
+    4,
     1,
     1,
+    4,
     1,
     1,
+    6,
     1,
     1,
     1,
     1,
     1,
+    5,
     1,
+    6,
+    4,
+    4,
+    6,
+    6,
     1,
     1,
+    5,
     1,
+    4,
     1,
+    4,
+    6,
     1,
     1,
+    6,
     1,
     1,
     1,
+    5,
+    5,
     1,
     1,
+    5,
+    5,
     1,
+    5,
+    4,
+    5,
+    6,
     1,
     1,
+    5,
     1,
+    5,
     1,
     1,
     1,
     1,
     1,
+    4,
     1,
     1,
     1,
     1,
+    6,
     1,
     1,
+    5,
     1,
     1,
     1,
+    6,
     1,
     1,
     1,
     1,
     1,
+    4,
     1,
     1,
+    6,
     1,
+    6,
+    4,
     1,
+    5,
     1,
     1,
+    5,
     1,
     1,
     1,
@@ -154,26 +225,46 @@
     1,
     1,
     1,
+    5,
     1,
     1,
     1,
+    6,
+    4,
     1,
     1,
     1,
     1,
     1,
     1,
+    4,
     1,
+    4,
+    4,
     1,
     1,
+    5,
+    6,
+    4,
+    4,
+    5,
+    5,
+    5,
     1,
     1,
+    6,
+    6,
+    6,
+    5,
+    6,
+    4,
     1,
     1,
     1,
     1,
     1,
     1,
+    5,
     1,
     1,
     1,
@@ -183,23 +274,32 @@
     1,
     1,
     1,
+    4,
     1,
     1,
     1,
+    4,
     1,
+    4,
     1,
     1,
+    4,
     1,
     1,
+    6,
     1,
+    4,
     1,
     1,
+    5,
     1,
     1,
+    4,
     1,
     1,
     1,
     1,
+    6,
     1,
     1,
     1,
@@ -208,140 +308,40 @@
     1,
     1,
     1,
+    5,
     1,
+    5,
     1,
     1,
+    6,
+    5,
     1,
+    4,
     1,
     1,
+    4,
     1,
     1,
+    5,
+    4,
     1,
+    6,
+    4,
     1,
+    5,
+    6,
     1,
+    5,
+    6,
     1,
+    4,
     1,
     1,
     1,
+    6,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
+    4,
+    4
    ],
    "opacity": 1,
    "visible": true,
@@ -355,96 +355,96 @@
    "width": 20,
    "height": 15,
    "data": [
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
+    24,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    24,
+    20,
+    20,
+    20,
+    20,
+    20,
+    24,
+    22,
     0,
     0,
     0,
     0,
     0,
-    2,
+    29,
     0,
     0,
     0,
     0,
     0,
     0,
-    3,
+    14,
     0,
     0,
     0,
     0,
     0,
-    3,
-    3,
+    16,
+    22,
     0,
     0,
     0,
     0,
     0,
-    2,
+    30,
     0,
     0,
     0,
     0,
     0,
     0,
-    3,
+    14,
     0,
     0,
     0,
     0,
     0,
-    3,
-    3,
+    16,
+    22,
     0,
     0,
     0,
     0,
     0,
-    2,
+    30,
     0,
     0,
     0,
     0,
     0,
     0,
-    3,
-    3,
-    3,
+    12,
+    19,
+    17,
     0,
-    3,
-    3,
-    3,
-    3,
+    11,
+    19,
+    24,
+    22,
     0,
     0,
     0,
     0,
     0,
-    2,
-    2,
-    2,
-    2,
+    28,
+    35,
+    35,
+    33,
     0,
     0,
     0,
@@ -454,8 +454,8 @@
     0,
     0,
     0,
-    3,
-    3,
+    16,
+    22,
     0,
     0,
     0,
@@ -474,8 +474,8 @@
     0,
     0,
     0,
-    3,
-    3,
+    16,
+    22,
     0,
     0,
     0,
@@ -494,28 +494,28 @@
     0,
     0,
     0,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    2,
-    2,
-    3,
-    3,
-    3,
+    16,
+    24,
+    19,
+    19,
+    19,
+    19,
+    19,
+    17,
+    27,
+    33,
+    11,
+    19,
+    17,
     0,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
+    11,
+    19,
+    19,
+    19,
+    19,
+    19,
+    24,
+    22,
     0,
     0,
     0,
@@ -534,8 +534,8 @@
     0,
     0,
     0,
-    3,
-    3,
+    16,
+    22,
     0,
     0,
     0,
@@ -554,8 +554,8 @@
     0,
     0,
     0,
-    3,
-    3,
+    16,
+    22,
     0,
     0,
     0,
@@ -574,32 +574,32 @@
     0,
     0,
     0,
-    3,
-    3,
+    16,
+    22,
     0,
     0,
     0,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
+    15,
+    19,
+    19,
+    19,
+    19,
+    17,
     0,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
+    11,
+    19,
+    19,
+    19,
+    19,
+    21,
     0,
     0,
-    3,
-    3,
+    16,
+    22,
     0,
     0,
     0,
-    3,
+    14,
     0,
     0,
     0,
@@ -610,16 +610,16 @@
     0,
     0,
     0,
-    2,
-    3,
+    29,
+    14,
     0,
     0,
-    3,
-    3,
+    16,
+    22,
     0,
     0,
     0,
-    3,
+    14,
     0,
     0,
     0,
@@ -630,31 +630,31 @@
     0,
     0,
     0,
-    2,
-    3,
+    26,
+    14,
     0,
     0,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3
+    16,
+    24,
+    23,
+    23,
+    23,
+    24,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23,
+    24,
+    23,
+    23,
+    24
    ],
    "opacity": 1,
    "visible": true,
@@ -805,13 +805,13 @@
   {
    "firstgid": 1,
    "name": "tiles",
-   "image": "../tiles/placeholder-tiles.png",
-   "imagewidth": 96,
-   "imageheight": 32,
+   "image": "../tiles/toybox-tiles.png",
+   "imagewidth": 256,
+   "imageheight": 320,
    "tilewidth": 32,
    "tileheight": 32,
-   "columns": 3,
-   "tilecount": 3,
+   "columns": 8,
+   "tilecount": 80,
    "margin": 0,
    "spacing": 0,
    "tiles": [
@@ -842,6 +842,1650 @@
        "name": "kind",
        "type": "string",
        "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "floor"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "floor"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "floor"
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "floor"
+      },
+      {
+       "name": "decor",
+       "type": "string",
+       "value": "rubble"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "floor"
+      },
+      {
+       "name": "decor",
+       "type": "string",
+       "value": "crater"
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "steel"
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "brick"
+      },
+      {
+       "name": "damage",
+       "type": "int",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "bush"
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "bush"
+      }
+     ]
+    },
+    {
+     "id": 48,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 54,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 55,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 58,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 59,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 60,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 61,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 62,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 63,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "water"
+      }
+     ]
+    },
+    {
+     "id": 64,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 65,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 66,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 67,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 68,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 69,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 70,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 71,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 72,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 73,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 74,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 75,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 76,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 77,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 78,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    },
+    {
+     "id": 79,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "ice"
+      }
+     ]
+    }
+   ],
+   "wangsets": [
+    {
+     "name": "steel",
+     "type": "edge",
+     "tile": -1,
+     "colors": [
+      {
+       "name": "steel",
+       "color": "#626d76",
+       "tile": -1,
+       "probability": 1
+      }
+     ],
+     "wangtiles": [
+      {
+       "tileid": 8,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 9,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 10,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 11,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 12,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 13,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 14,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 15,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 16,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 17,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 18,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 19,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 20,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 21,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 22,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 23,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "brick",
+     "type": "edge",
+     "tile": -1,
+     "colors": [
+      {
+       "name": "brick",
+       "color": "#8b6a58",
+       "tile": -1,
+       "probability": 1
+      }
+     ],
+     "wangtiles": [
+      {
+       "tileid": 24,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 25,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 26,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 27,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 28,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 29,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 30,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 31,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 32,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 33,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 34,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 35,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 36,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 37,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 38,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 39,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "water",
+     "type": "edge",
+     "tile": -1,
+     "colors": [
+      {
+       "name": "water",
+       "color": "#4b6273",
+       "tile": -1,
+       "probability": 1
+      }
+     ],
+     "wangtiles": [
+      {
+       "tileid": 48,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 49,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 50,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 51,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 52,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 53,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 54,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 55,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 56,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 57,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 58,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 59,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 60,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 61,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 62,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 63,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ice",
+     "type": "edge",
+     "tile": -1,
+     "colors": [
+      {
+       "name": "ice",
+       "color": "#aeb9bd",
+       "tile": -1,
+       "probability": 1
+      }
+     ],
+     "wangtiles": [
+      {
+       "tileid": 64,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 65,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 66,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 67,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 68,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 69,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 70,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 71,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 72,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 73,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 74,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 75,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 76,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 77,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 78,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 79,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
       }
      ]
     }

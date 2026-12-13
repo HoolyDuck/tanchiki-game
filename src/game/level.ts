@@ -47,6 +47,7 @@ export function readLevel(map: Phaser.Tilemaps.Tilemap, walls: Phaser.Tilemaps.T
       const tile = walls.getTileAt(x, y);
       if (!tile || tile.index < 0) continue;
       const kind = readProps(tile.properties).kind;
+      // bush, water and ice exist in the tileset but have no rules yet: they act as steel.
       cells[y * width + x] = kind === 'brick' ? 'brick' : kind === 'floor' ? 'floor' : 'steel';
     }
   }

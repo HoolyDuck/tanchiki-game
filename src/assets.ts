@@ -38,17 +38,51 @@ export const TEX = {
 } as const;
 export type TexKey = (typeof TEX)[keyof typeof TEX];
 
-/** Files loaded at boot. Served from public/. */
+/** Files loaded at boot. Served from public/. Art: "Toy box" pack, 32 px. */
 export const FILES = {
-  tileset: 'assets/tiles/placeholder-tiles.png',
+  tileset: 'assets/tiles/toybox-tiles.png',
   levels: {
     'level-01': 'assets/maps/level-01.json',
   } as Record<string, string>,
   /**
-   * Sprite images that replace placeholders: add `[TEX.barrel]: 'assets/sprites/barrel.png'`
-   * and the generated placeholder for that key is skipped. Sprites face up (north).
+   * Sprite images; a key left out falls back to a generated placeholder.
+   * Sprites face up (north) and are centred on their tile.
    */
-  sprites: {} as Partial<Record<TexKey, string>>,
+  sprites: {
+    [TEX.playerHull]: 'assets/sprites/player-hull.png',
+    [TEX.playerTurret]: 'assets/sprites/player-turret.png',
+    [TEX.enemyHull]: 'assets/sprites/enemy-hull.png',
+    [TEX.enemyTurret]: 'assets/sprites/enemy-turret.png',
+    [TEX.turretBase]: 'assets/sprites/turret-base.png',
+    [TEX.barrel]: 'assets/sprites/barrel.png',
+    [TEX.doorClosed]: 'assets/sprites/door-closed.png',
+    [TEX.doorOpen]: 'assets/sprites/door-open.png',
+    [TEX.switchOff]: 'assets/sprites/switch-off.png',
+    [TEX.switchOn]: 'assets/sprites/switch-on.png',
+    [TEX.exit]: 'assets/sprites/exit.png',
+    [TEX.mine]: 'assets/sprites/mine.png',
+    // No enemy-mine image yet: the mine image, tinted red (SPRITE_TINT) as enemies are red.
+    [TEX.enemyMine]: 'assets/sprites/mine.png',
+    [TEX.bullet]: 'assets/sprites/bullet.png', // 8 x 8
+    [TEX.shell]: 'assets/sprites/shell.png', // 12 x 12
+    [TEX.enemyBullet]: 'assets/sprites/enemy-bullet.png', // 8 x 8
+    [TEX.blast]: 'assets/sprites/blast.png', // 96 x 96
+  } as Partial<Record<TexKey, string>>,
+};
+
+/** Tint applied wherever a texture is used, for keys that borrow another sprite's image. */
+export const SPRITE_TINT: Partial<Record<TexKey, number>> = {
+  [TEX.enemyMine]: 0xff5a4a,
+};
+
+/**
+ * Tiles that join their neighbours of the same kind: tile ID = base + mask, where
+ * mask adds 1 for a neighbour above, 2 right, 4 below, 8 left. Used to re-join walls
+ * when a brick breaks. IDs are tile IDs in Tiled (without the tileset's firstgid).
+ */
+export const AUTOTILE: Partial<Record<string, number>> = {
+  steel: 8,
+  brick: 24,
 };
 
 /**
