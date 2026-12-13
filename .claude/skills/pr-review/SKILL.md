@@ -12,6 +12,7 @@ Review like a senior game engineer who has to maintain this code. Report finding
 - A PR number or URL: `gh pr view <n>` and `gh pr diff <n>`. Without `gh`: `git fetch origin pull/<n>/head:pr-<n>` and `git diff origin/main...pr-<n>`.
 - Otherwise: `git fetch origin` then `git diff origin/main...HEAD` plus uncommitted changes (`git diff`).
 - Read the linked spec in `docs/specs/` if the PR names one, and check the change does what it says.
+- Check the PR description follows `.github/pull_request_template.md`: what and why, spec link, changes, and the "How it was checked" boxes. A box ticked without evidence (no screenshots for a playtest, no numbers for a perf check) is a **should fix**. When reviewing a branch with no PR yet, draft the description from that template.
 
 ## 2. Check, in this order
 

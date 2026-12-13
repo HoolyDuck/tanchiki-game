@@ -23,7 +23,7 @@ Never bypass it: no `--no-verify`, no `-c user.*`, no `--author`, no token env v
 2. Research when needed → `/game-research` writes notes in `docs/research/`.
 3. Build on a branch (`feat/<topic>`); the `threejs-engineer` agent fits most game code.
 4. Check it runs → `/playtest`. Numbers feel off → `/balance-tuning`. Feels slow → `/perf-check`.
-5. Open a PR → `/pr-review` (or the `code-reviewer` agent for an independent pass).
+5. Open a PR (description follows `.github/pull_request_template.md`) → `/pr-review` (or the `code-reviewer` agent for an independent pass).
 6. After merge or a long session → `/retrospective` improves these skills, agents and this file.
 
 Skills live in `.claude/skills/<name>/SKILL.md`, agents in `.claude/agents/<name>.md`. Keep them short; change them through `/retrospective` so the reason is logged in `docs/retros.md`.
