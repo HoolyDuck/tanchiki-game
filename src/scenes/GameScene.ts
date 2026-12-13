@@ -1,5 +1,5 @@
-import Phaser from 'phaser';
-import { AUTOTILE, LAYERS, TEX, TILE, TILESET, type TexKey } from '../assets';
+﻿import Phaser from 'phaser';
+import { AUTOTILE, GROUND_REMAP, LAYERS, TEX, TILE, TILESET, type TexKey } from '../assets';
 import { ENEMIES, EXPLOSION, PLAYER, WEAPONS } from '../data/tuning';
 import { DIRS, DX, DY, OPPOSITE, type Dir } from '../game/dir';
 import {
@@ -76,6 +76,15 @@ export class GameScene extends Phaser.Scene {
     const map = this.make.tilemap({ key: this.levelKey });
     const tileset = map.addTilesetImage(TILESET, TILESET);
     if (!tileset) throw new Error(`Map ${this.levelKey} has no tileset named "${TILESET}"`);
+    const remap = GROUND_REMAP;
+    if (remap) {
+      for (const row of map.getLayer(LAYERS.ground)?.data ?? []) {
+        for (const tile of row) {
+          const to = remap[tile.index - tileset.firstgid];
+          if (to !== undefined) tile.index = to + tileset.firstgid;
+        }
+      }
+    }
     map.createLayer(LAYERS.ground, tileset);
     const walls = map.createLayer(LAYERS.walls, tileset) as Phaser.Tilemaps.TilemapLayer | null; // CPU layer: tiles get removed
     if (!walls) throw new Error(`Map ${this.levelKey} has no "${LAYERS.walls}" layer`);
@@ -615,7 +624,7 @@ export class GameScene extends Phaser.Scene {
         ? [
             'LEVEL CLEAR',
             `Time ${this.elapsed.toFixed(1)} s   par ${this.level.parTime} s`,
-            this.elapsed <= this.level.parTime ? '★  Par-time star earned' : '☆  Par time missed',
+            this.elapsed <= this.level.parTime ? 'в…  Par-time star earned' : 'в†  Par time missed',
             '',
             'R to play again',
           ]
@@ -636,7 +645,7 @@ export class GameScene extends Phaser.Scene {
     const p = this.player;
     const sel = (w: Weapon) => (this.weapon === w ? '>' : ' ');
     this.hud.setText(
-      `HP ${'■'.repeat(Math.max(p.hp, 0))}${'□'.repeat(PLAYER.hp - Math.max(p.hp, 0))}` +
+      `HP ${'в– '.repeat(Math.max(p.hp, 0))}${'в–Ў'.repeat(PLAYER.hp - Math.max(p.hp, 0))}` +
         `   ${sel('bullet')}1 Bullet  ${sel('explosive')}2 Explosive x${this.ammo.explosive}` +
         `   Space Mine x${this.ammo.mines}` +
         `   ${this.elapsed.toFixed(1)}s / par ${this.level.parTime}s`,

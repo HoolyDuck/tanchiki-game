@@ -45,9 +45,19 @@ export type TexKey = (typeof TEX)[keyof typeof TEX];
  * Art pack to load. The default is the "Toy box" pack; `?art=claude` or `?art=codex` loads one of
  * the realistic-direction proposals from `assets/packs/<name>/` (same tile ids, same sprite names).
  */
-const PACKS = ['claude', 'codex'];
+const PACKS = ['claude', 'codex', 'claude-v2', 'codex-v2'];
 const requestedPack = typeof location === 'undefined' ? '' : new URLSearchParams(location.search).get('art') ?? '';
 export const ART_PACK = PACKS.includes(requestedPack) ? requestedPack : 'toybox';
+/**
+ * Round-2 packs add grass and asphalt ground (tile ids 80+). `?ground=grass` or `?ground=asphalt` repaints a
+ * map's sand floor tiles with those, to preview one level on each ground; ids are tile ids without firstgid.
+ */
+const GROUNDS: Record<string, Record<number, number>> = {
+  grass: { 0: 80, 3: 81, 4: 82, 5: 83, 6: 90, 7: 88 },
+  asphalt: { 0: 84, 3: 85, 4: 86, 5: 87, 6: 89, 7: 89 },
+};
+const requestedGround = typeof location === 'undefined' ? '' : new URLSearchParams(location.search).get('ground') ?? '';
+export const GROUND_REMAP: Record<number, number> | null = ART_PACK.endsWith('-v2') ? GROUNDS[requestedGround] ?? null : null;
 const SPRITES_DIR = ART_PACK === 'toybox' ? 'assets/sprites' : `assets/packs/${ART_PACK}/sprites`;
 
 /** Files loaded at boot. Served from public/. 32 px art. */
