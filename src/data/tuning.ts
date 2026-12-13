@@ -3,7 +3,10 @@
 
 export const PLAYER = {
   hp: 3,
-  moveTime: 0.18, // seconds to slide one tile
+  moveTime: 0.24, // seconds to slide one tile
+  // Pressing a new direction while stopped turns in place; still holding it after
+  // this long starts driving. A quick tap therefore only turns (to aim).
+  turnHold: 0.12,
   hurtInvulnerable: 0.6,
 };
 

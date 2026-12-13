@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import { TILE } from '../assets';
-import { ANGLE, DX, DY, type Dir } from './dir';
+import { ANGLE, DX, DY, OPPOSITE, type Dir } from './dir';
 
 export type Role = 'player' | 'turret' | 'patroller';
 
@@ -16,7 +16,6 @@ export class Tank {
   ny: number;
   moving = false;
   progress = 0;
-  aim: Dir;
   alive = true;
   hurtTimer = 0;
   cooldown = 0; // enemies: time until they may fire again
@@ -43,7 +42,7 @@ export class Tank {
     this.role = role;
     this.tx = this.nx = tx;
     this.ty = this.ny = ty;
-    this.facing = this.aim = facing;
+    this.facing = facing;
     this.hp = hp;
     this.moveTime = moveTime;
     this.hull = hull;
@@ -86,16 +85,26 @@ export class Tank {
     this.progress = 0;
   }
 
-  setAim(dir: Dir): void {
-    this.aim = dir;
+  /** Turns in place. The barrel is fixed to the hull, so it turns too. */
+  turn(dir: Dir): void {
+    this.facing = dir;
   }
 
-  /** Copies grid state to the sprites. */
+  /** Mid-slide U-turn: heads back to the tile it came from, from where it is now. */
+  reverse(): void {
+    [this.tx, this.nx] = [this.nx, this.tx];
+    [this.ty, this.ny] = [this.ny, this.ty];
+    this.progress = 1 - this.progress;
+    this.facing = OPPOSITE[this.facing];
+  }
+
+  /** Copies grid state to the sprites. The barrel always points where the tank faces. */
   sync(): void {
     const x = this.x;
     const y = this.y;
-    this.hull.setPosition(x, y).setAngle(ANGLE[this.facing]);
-    this.turret.setPosition(x, y).setAngle(ANGLE[this.aim]);
+    const angle = ANGLE[this.facing];
+    this.hull.setPosition(x, y).setAngle(angle);
+    this.turret.setPosition(x, y).setAngle(angle);
   }
 
   destroy(): void {

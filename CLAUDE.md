@@ -19,7 +19,7 @@ Direction: real-time, top-down 2D, one tank on a grid; each authored level is bu
 - `src/scenes/`: `BootScene` loads assets, `GameScene` runs a level.
 - `public/assets/maps/`: levels, authored in Tiled (JSON, embedded tileset). `public/assets/tiles/`: tilesets.
 
-Collision and movement use the game's own tile grid, not Arcade Physics, so levels play out deterministically. Tanks move tile to tile with a smooth slide; the turret aims in 4 directions independently of the hull.
+Collision and movement use the game's own tile grid, not Arcade Physics, so levels play out deterministically. Tanks move tile to tile with a smooth slide; the barrel is fixed to the hull, so a tank fires where it faces. Player input is buffered: a press mid-slide applies at the next tile.
 
 ## Deploy (Cloudflare)
 
