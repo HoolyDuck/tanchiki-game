@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { LAYERS, TEX, TILE, TILESET } from '../assets';
+import { AUTOTILE, LAYERS, SPRITE_TINT, TEX, TILE, TILESET, type TexKey } from '../assets';
 import { ENEMIES, EXPLOSION, PLAYER, WEAPONS } from '../data/tuning';
 import { DIRS, DX, DY, OPPOSITE, type Dir } from '../game/dir';
 import {
@@ -43,6 +43,7 @@ export class GameScene extends Phaser.Scene {
 
   private levelKey = 'level-01';
   private walls!: Phaser.Tilemaps.TilemapLayer;
+  private firstGid = 1;
   private blasts: { x: number; y: number; delay: number }[] = [];
   private cooldowns = { bullet: 0, explosive: 0, mine: 0 };
   private heldMoves: Dir[] = [];
@@ -79,6 +80,7 @@ export class GameScene extends Phaser.Scene {
     const walls = map.createLayer(LAYERS.walls, tileset) as Phaser.Tilemaps.TilemapLayer | null; // CPU layer: tiles get removed
     if (!walls) throw new Error(`Map ${this.levelKey} has no "${LAYERS.walls}" layer`);
     this.walls = walls;
+    this.firstGid = tileset.firstgid;
     this.level = readLevel(map, walls);
     this.ammo = { explosive: this.level.ammoExplosive, mines: this.level.ammoMines };
 
@@ -94,8 +96,11 @@ export class GameScene extends Phaser.Scene {
   // ---------- setup ----------
 
   private spawnAll(): void {
-    const img = (x: number, y: number, key: string, depth: number) =>
-      this.add.image(center(x), center(y), key).setDepth(depth);
+    const img = (x: number, y: number, key: TexKey, depth: number) => {
+      const image = this.add.image(center(x), center(y), key).setDepth(depth);
+      const tint = SPRITE_TINT[key];
+      return tint === undefined ? image : image.setTint(tint);
+    };
 
     for (const s of this.level.spawns) {
       switch (s.type) {
@@ -535,6 +540,17 @@ export class GameScene extends Phaser.Scene {
   private breakBrick(x: number, y: number): void {
     this.level.cells[y * this.level.width + x] = 'floor';
     this.walls.removeTileAt(x, y);
+    // Re-join the bricks around the hole so their edges close up.
+    const base = AUTOTILE.brick;
+    if (base === undefined) return;
+    for (const d of DIRS) {
+      const nx = x + DX[d];
+      const ny = y + DY[d];
+      if (this.cellAt(nx, ny) !== 'brick') continue;
+      const same = (dx: number, dy: number) => (this.cellAt(nx + dx, ny + dy) === 'brick' ? 1 : 0);
+      const mask = same(0, -1) | (same(1, 0) << 1) | (same(0, 1) << 2) | (same(-1, 0) << 3);
+      this.walls.putTileAt(this.firstGid + base + mask, nx, ny);
+    }
   }
 
   private activateSwitch(sw: Switch): void {
