@@ -24,7 +24,9 @@ Collision and movement use the game's own tile grid, not Arcade Physics, so leve
 ## Deploy (Cloudflare)
 
 - Hosted as a Cloudflare Worker with static assets: `wrangler.jsonc` serves Vite's `dist/` (SPA fallback to `index.html`); `public/` (maps, tiles) is copied into it. No Worker script yet; add `main` when the game needs an API (e.g. D1 for levels).
-- `npm run deploy` builds and runs `wrangler deploy` (needs `npx wrangler login` once). `npm run cf:dev` serves the built site in the Workers runtime locally.
+- Deploys are automatic through Cloudflare Workers Builds (connected to this GitHub repo): a merge to `main` builds and deploys production; every other branch (so every PR) gets a preview at `<branch>-tanchiki-game.<subdomain>.workers.dev`, linked in a PR comment by Cloudflare. Preview URLs are public.
+- GitHub Actions (`.github/workflows/ci.yml`) runs `npm run build` on every PR and push to `main` as a build check.
+- Manual fallback: `npm run deploy` (production) or `npm run deploy:preview` (preview named after the current branch); both need `npx wrangler login` once. `npm run cf:dev` serves the built site in the Workers runtime locally.
 
 ## Identity guard (do not weaken)
 
