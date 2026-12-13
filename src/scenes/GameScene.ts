@@ -139,6 +139,13 @@ export class GameScene extends Phaser.Scene {
             sprite: img(s.x, s.y, TEX.switchOff, DEPTH.props),
           });
           break;
+        case 'mine':
+          // Enemy mines are laid in Tiled and armed from the start.
+          this.mines.push({
+            side: 'enemy', x: s.x, y: s.y, armTimer: 0,
+            sprite: img(s.x, s.y, TEX.enemyMine, DEPTH.pads),
+          });
+          break;
         case 'exit':
           this.exit = { x: s.x, y: s.y };
           img(s.x, s.y, TEX.exit, DEPTH.pads);
@@ -294,7 +301,7 @@ export class GameScene extends Phaser.Scene {
     this.cooldowns.mine = WEAPONS.mine.cooldown;
     this.ammo.mines--;
     const sprite = this.add.image(center(x), center(y), TEX.mine).setDepth(DEPTH.pads).setAlpha(0.5);
-    this.mines.push({ x, y, armTimer: WEAPONS.mine.armTime, sprite });
+    this.mines.push({ side: 'player', x, y, armTimer: WEAPONS.mine.armTime, sprite });
   }
 
   private spawnShot(kind: ShotKind, owner: Tank, dir: Dir): void {
@@ -457,13 +464,28 @@ export class GameScene extends Phaser.Scene {
         if (m.armTimer <= 0) m.sprite.setAlpha(1);
         continue;
       }
-      if (this.enemies.some((e) => e.alive && e.cx === m.x && e.cy === m.y)) {
+      // Only a tank of the other side sets it off, and only that tank is hurt.
+      const victim =
+        m.side === 'player'
+          ? this.enemies.find((e) => e.alive && e.cx === m.x && e.cy === m.y)
+          : this.player.alive && this.player.cx === m.x && this.player.cy === m.y
+            ? this.player
+            : undefined;
+      if (victim) {
         m.armTimer = Infinity; // spent
         m.sprite.destroy();
-        this.queueBlast(m.x, m.y, 0);
+        this.mineBlast(m.x, m.y);
+        this.damage(victim, WEAPONS.mine.damage);
       }
     }
     this.mines = this.mines.filter((m) => m.armTimer !== Infinity);
+  }
+
+  /** A mine's blast covers its own tile only: no area damage, walls or barrels. */
+  private mineBlast(x: number, y: number): void {
+    const blast = this.add.image(center(x), center(y), TEX.blast).setDepth(DEPTH.blast).setDisplaySize(TILE, TILE);
+    this.tweens.add({ targets: blast, alpha: 0, duration: EXPLOSION.showTime * 1000, onComplete: () => blast.destroy() });
+    this.cameras.main.shake(80, 0.003);
   }
 
   private lightBarrel(b: Barrel, delay: number): void {
@@ -610,7 +632,7 @@ export class GameScene extends Phaser.Scene {
       barrels: this.barrels.length,
       doorsOpen: this.doors.filter((d) => d.open).length,
       shots: this.shots.length,
-      mines: this.mines.length,
+      mines: this.mines.map((m) => ({ side: m.side, x: m.x, y: m.y })),
       gameObjects: this.children.length,
     };
   }

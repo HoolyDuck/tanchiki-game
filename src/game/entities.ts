@@ -118,7 +118,11 @@ export interface Shot {
   alive: boolean;
 }
 
+/** Which side laid a mine; it triggers only for the other side. */
+export type Side = "player" | "enemy";
+
 export interface Mine {
+  side: Side;
   x: number;
   y: number;
   armTimer: number;

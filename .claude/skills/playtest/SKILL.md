@@ -18,7 +18,7 @@ Start `npm run dev` in the background (port 5173; if it is taken, use the port V
 - Screenshot the first frame. The level should render (tiles, tank, HUD), not a blank or black canvas.
 - Read the console: any error or Phaser warning (missing layer, tileset or texture key, unknown object type) is a finding.
 - Go through the acceptance checks of the spec being tested (`docs/specs/`). Screenshot each check.
-- Drive input with key events. Synthetic ones work: `window.dispatchEvent(new KeyboardEvent('keydown', { key, keyCode }))`, then `keyup`. A hidden browser pane throttles frames, so game time runs slower than real time: step by state, not by fixed waits (press, then wait until `scene.player` stops moving on a new tile). `window.__tanchiki.scene.debugState()` gives player tile, HP, ammo, enemies and state (`playing`, `won`, `lost`); `scene.cellAt(x, y)` reads the grid.
+- Drive input with key events. Synthetic ones work: `window.dispatchEvent(new KeyboardEvent('keydown', { key, keyCode }))`, then `keyup`. A hidden browser pane throttles frames, so game time runs slower than real time: step by state, not by fixed waits. If the pane is hidden it can drop to ~1 fps; then drive the game clock yourself: dispatch the key event and call `game.step(t += 16.7, 16.7)` in a loop for the game time you need (fully deterministic, no waiting). `window.__tanchiki.scene.debugState()` gives player tile, HP, ammo, enemies and state (`playing`, `won`, `lost`); `scene.cellAt(x, y)` reads the grid.
 - Watch for leaks: compare `scene.children.length` before and after an action and after a restart (R). For real numbers, run `/perf-check`.
 
 ## 4. Report

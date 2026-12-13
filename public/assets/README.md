@@ -30,6 +30,7 @@ Object types (Tiled's "Class" field) and their properties:
 | `turret` | `facing` (default left) |
 | `patroller` | `axis` (`horizontal` or `vertical`), optional `facing` |
 | `barrel` | none |
+| `mine` | none: an enemy mine, armed from the start; hurts only the player tank that drives onto it |
 | `door` | `id` (string) |
 | `switch` | `opens` (a door `id`) |
 

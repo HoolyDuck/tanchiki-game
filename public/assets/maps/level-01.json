@@ -11,7 +11,7 @@
  "tilewidth": 32,
  "tileheight": 32,
  "nextlayerid": 4,
- "nextobjectid": 9,
+ "nextobjectid": 10,
  "properties": [
   {
    "name": "name",
@@ -778,6 +778,17 @@
      "type": "barrel",
      "x": 256,
      "y": 416,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 9,
+     "name": "",
+     "type": "mine",
+     "x": 416,
+     "y": 160,
      "width": 32,
      "height": 32,
      "rotation": 0,

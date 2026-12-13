@@ -30,6 +30,7 @@ export const TEX = {
   switchOn: 'switch-on',
   exit: 'exit',
   mine: 'mine',
+  enemyMine: 'enemy-mine',
   bullet: 'bullet',
   shell: 'shell',
   enemyBullet: 'enemy-bullet',
@@ -115,6 +116,11 @@ export function makePlaceholderTextures(scene: Phaser.Scene): void {
   draw(TEX.mine, TILE, TILE, (g) => {
     g.fillStyle(0x2e2e26).fillCircle(16, 16, 8);
     g.fillStyle(0xf0d040).fillCircle(16, 16, 3);
+  });
+  draw(TEX.enemyMine, TILE, TILE, (g) => {
+    g.fillStyle(0x2e2622).fillCircle(16, 16, 8);
+    g.fillStyle(0xff4030).fillCircle(16, 16, 3);
+    g.lineStyle(1, 0xff4030, 0.7).strokeCircle(16, 16, 10);
   });
   draw(TEX.bullet, 8, 8, (g) => g.fillStyle(0xfff2a0).fillCircle(4, 4, 3));
   draw(TEX.shell, 12, 12, (g) => g.fillStyle(0xff9a30).fillCircle(6, 6, 5).lineStyle(1, 0x5a2a00).strokeCircle(6, 6, 5));

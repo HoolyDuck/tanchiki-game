@@ -10,7 +10,9 @@ export const PLAYER = {
 export const WEAPONS = {
   bullet: { speed: 420, cooldown: 0.3, damage: 1 },
   explosive: { speed: 300, cooldown: 0.8 },
-  mine: { armTime: 1.0, cooldown: 0.5 },
+  // Mines blow up only their own tile and hurt only the tank that drives onto it.
+  // Friendly mines (the player's) trigger on enemies; enemy mines (placed in Tiled) on the player.
+  mine: { armTime: 1.0, cooldown: 0.5, damage: 2 },
 };
 
 export const EXPLOSION = {
