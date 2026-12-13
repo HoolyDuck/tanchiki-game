@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare": "node scripts/identity-guard.mjs install",
+    "guard:install": "node scripts/identity-guard.mjs install",
+    "guard:check": "node scripts/identity-guard.mjs check"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
