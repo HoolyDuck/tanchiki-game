@@ -8,5 +8,9 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Worker Previews: each non-main branch gets its own preview URL from Workers Builds
+  // (or `npm run deploy:preview` locally). Empty means previews reuse the settings above;
+  // put staging bindings here once the game has a database.
+  "previews": {}
 }

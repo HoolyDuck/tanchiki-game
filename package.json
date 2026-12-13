@@ -11,7 +11,8 @@
     "guard:install": "node scripts/identity-guard.mjs install",
     "guard:check": "node scripts/identity-guard.mjs check",
     "cf:dev": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:preview": "npm run build && wrangler preview"
   },
   "devDependencies": {
     "typescript": "~7.0.2",
