@@ -1,4 +1,4 @@
-import Phaser from 'phaser';
+﻿import Phaser from 'phaser';
 
 // Every art hook lives here, so the real tileset and sprites can replace the
 // placeholders without touching game code. See public/assets/README.md.
@@ -41,9 +41,18 @@ export const TEX = {
 } as const;
 export type TexKey = (typeof TEX)[keyof typeof TEX];
 
-/** Files loaded at boot. Served from public/. Art: "Toy box" pack, 32 px. */
+/**
+ * Art pack to load. The default is the "Toy box" pack; `?art=claude` or `?art=codex` loads one of
+ * the realistic-direction proposals from `assets/packs/<name>/` (same tile ids, same sprite names).
+ */
+const PACKS = ['claude', 'codex'];
+const requestedPack = typeof location === 'undefined' ? '' : new URLSearchParams(location.search).get('art') ?? '';
+export const ART_PACK = PACKS.includes(requestedPack) ? requestedPack : 'toybox';
+const SPRITES_DIR = ART_PACK === 'toybox' ? 'assets/sprites' : `assets/packs/${ART_PACK}/sprites`;
+
+/** Files loaded at boot. Served from public/. 32 px art. */
 export const FILES = {
-  tileset: 'assets/tiles/toybox-tiles.png',
+  tileset: ART_PACK === 'toybox' ? 'assets/tiles/toybox-tiles.png' : `assets/packs/${ART_PACK}/tiles.png`,
   levels: {
     'level-01': 'assets/maps/level-01.json',
   } as Record<string, string>,
@@ -52,26 +61,26 @@ export const FILES = {
    * Sprites face up (north) and are centred on their tile.
    */
   sprites: {
-    [TEX.playerHull]: 'assets/sprites/player-hull.png',
-    [TEX.playerTurret]: 'assets/sprites/player-turret.png',
-    [TEX.enemyHull]: 'assets/sprites/enemy-hull.png',
-    [TEX.enemyTurret]: 'assets/sprites/enemy-turret.png',
-    [TEX.turretBase]: 'assets/sprites/turret-base.png',
-    [TEX.barrel]: 'assets/sprites/barrel.png',
-    [TEX.doorClosed]: 'assets/sprites/door-closed.png',
-    [TEX.doorClosedV]: 'assets/sprites/door-closed-v.png',
-    [TEX.doorOpen]: 'assets/sprites/door-open.png',
-    [TEX.switchOff]: 'assets/sprites/switch-off.png',
-    [TEX.switchOn]: 'assets/sprites/switch-on.png',
-    [TEX.exit]: 'assets/sprites/exit.png',
-    [TEX.mine]: 'assets/sprites/mine.png',
-    [TEX.mineLit]: 'assets/sprites/mine-lit.png',
-    [TEX.enemyMine]: 'assets/sprites/enemy-mine.png',
-    [TEX.enemyMineLit]: 'assets/sprites/enemy-mine-lit.png',
-    [TEX.bullet]: 'assets/sprites/bullet.png', // 8 x 8
-    [TEX.shell]: 'assets/sprites/shell.png', // 12 x 12
-    [TEX.enemyBullet]: 'assets/sprites/enemy-bullet.png', // 8 x 8
-    [TEX.blast]: 'assets/sprites/blast.png', // 96 x 96
+    [TEX.playerHull]: `${SPRITES_DIR}/player-hull.png`,
+    [TEX.playerTurret]: `${SPRITES_DIR}/player-turret.png`,
+    [TEX.enemyHull]: `${SPRITES_DIR}/enemy-hull.png`,
+    [TEX.enemyTurret]: `${SPRITES_DIR}/enemy-turret.png`,
+    [TEX.turretBase]: `${SPRITES_DIR}/turret-base.png`,
+    [TEX.barrel]: `${SPRITES_DIR}/barrel.png`,
+    [TEX.doorClosed]: `${SPRITES_DIR}/door-closed.png`,
+    [TEX.doorClosedV]: `${SPRITES_DIR}/door-closed-v.png`,
+    [TEX.doorOpen]: `${SPRITES_DIR}/door-open.png`,
+    [TEX.switchOff]: `${SPRITES_DIR}/switch-off.png`,
+    [TEX.switchOn]: `${SPRITES_DIR}/switch-on.png`,
+    [TEX.exit]: `${SPRITES_DIR}/exit.png`,
+    [TEX.mine]: `${SPRITES_DIR}/mine.png`,
+    [TEX.mineLit]: `${SPRITES_DIR}/mine-lit.png`,
+    [TEX.enemyMine]: `${SPRITES_DIR}/enemy-mine.png`,
+    [TEX.enemyMineLit]: `${SPRITES_DIR}/enemy-mine-lit.png`,
+    [TEX.bullet]: `${SPRITES_DIR}/bullet.png`, // 8 x 8
+    [TEX.shell]: `${SPRITES_DIR}/shell.png`, // 12 x 12
+    [TEX.enemyBullet]: `${SPRITES_DIR}/enemy-bullet.png`, // 8 x 8
+    [TEX.blast]: `${SPRITES_DIR}/blast.png`, // 96 x 96
   } as Partial<Record<TexKey, string>>,
 };
 
