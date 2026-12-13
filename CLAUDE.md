@@ -8,6 +8,11 @@ A browser tank strategy game. Original game: its own name, units, art, maps and 
 - `npm run dev` starts the dev server on http://localhost:5173.
 - `npm run build` type-checks (`tsc`) and builds. It must pass before any commit.
 
+## Deploy (Cloudflare)
+
+- Hosted as a Cloudflare Worker with static assets: `wrangler.jsonc` serves Vite's `dist/` (SPA fallback to `index.html`). No Worker script yet; add `main` when the game needs an API (e.g. D1 for levels).
+- `npm run deploy` builds and runs `wrangler deploy` (needs `npx wrangler login` once). `npm run cf:dev` serves the built site in the Workers runtime locally.
+
 ## Identity guard (do not weaken)
 
 Only the account in `identity-guard.json` may commit to or push this repo. The check lives in `scripts/identity-guard.mjs` and runs from:

@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Worker name; must match the Worker in the Cloudflare dashboard if Workers Builds is connected.
+  "name": "tanchiki-game",
+  "compatibility_date": "2026-12-13",
+  // Assets-only Worker: serves Vite's build output. Add "main" (a Worker script) later
+  // when the game needs an API, e.g. D1 for levels.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
