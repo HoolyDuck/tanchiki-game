@@ -1,32 +1,32 @@
 ---
 name: perf-check
-description: Measure and diagnose Tanchiki's three.js rendering performance (frame time, draw calls, triangles, memory leaks of geometries, materials and textures) and propose fixes ranked by gain. Use when the game feels slow, before a release, after adding many units or effects, or when asked to check or optimize performance.
+description: Measure and diagnose Tanchiki's Phaser performance (frame rate, frame time, game objects, textures, tweens and timers that leak, per-frame work) and propose fixes ranked by gain. Use when the game feels slow, before a release, after adding many units or effects, or when asked to check or optimize performance.
 ---
 
-# Three.js performance check
+# Phaser performance check
 
 Measure first. A fix without a before and after number is a guess.
 
 ## 1. Measure
 
-Run `npm run dev` and open the game (built-in browser, or Playwright `chromium.launch()`). In dev builds `window.__tanchiki` exposes `{ scene, renderer, camera }`. Read in the page:
+Run `npm run dev` and open the game (built-in browser, or Playwright `chromium.launch()`). Keep the page visible: a hidden tab throttles frames and the numbers mean nothing. In dev builds `window.__tanchiki` exposes `{ game, scene }`. Read in the page:
 
-- `renderer.info.render.calls` and `.triangles`: draw calls and triangles per frame.
-- `renderer.info.memory.geometries` and `.textures`: GPU objects alive.
-- Frame time: average `performance.now()` deltas over ~3 seconds of `requestAnimationFrame`.
+- Frame rate: `game.loop.actualFps`, and frame time as the average `performance.now()` delta over ~3 seconds of `requestAnimationFrame`.
+- Live objects: `scene.children.length` (display list), `scene.debugState()` (shots, mines, enemies), `scene.tweens.getTweens().length`, `scene.time.getAllEvents().length`.
+- Textures: `Object.keys(game.textures.list).length`.
 
-Take the numbers in a heavy scene (many units, effects on), then again after a repeated action (spawn and destroy units ten times). Growing `geometries` or `textures` counts after destroying objects is a leak.
+Take the numbers in a busy moment (many shots, explosions, enemies), then again after a repeated action (restart the level with R ten times, or fire and explode many times). Counts that keep growing after things are gone are a leak.
 
-Budgets to aim for on a mid laptop: under 16 ms a frame, a few hundred draw calls, under ~1M triangles. Tighten them here as the game grows.
+Budgets to aim for on a mid laptop: a steady 60 fps (under 16 ms a frame), a few hundred game objects. Tighten them here as the game grows.
 
 ## 2. Diagnose, cheapest fix first
 
-1. **Leaks**: objects removed without `geometry.dispose()`, `material.dispose()`, `texture.dispose()`.
-2. **Per-frame allocation**: `new Vector3/Quaternion/Matrix4` or closures in the frame loop; `getObjectByName` every frame. Hoist and reuse.
-3. **Draw calls**: many identical meshes (tanks, shells, trees) should share geometry and material, and use `InstancedMesh` when there are dozens or more.
-4. **Shadows**: every mesh casting shadows, a shadow map bigger than needed, a shadow camera far larger than the play area.
-5. **Pixel cost**: `setPixelRatio` above 2, heavy post-processing, transparent overdraw.
-6. **CPU logic**: pathfinding or collision checks that run every frame for every pair; use a grid, run less often.
+1. **Leaks**: entities removed from game lists without `destroy()` on their sprites; tweens or `time.delayedCall` that outlive their target; listeners added in `create()` that pile up across `scene.restart()`.
+2. **Per-frame allocation**: arrays, objects or closures created every frame in `update()`; `filter`/`map` chains on hot lists. Reuse, or compact in place.
+3. **Texture churn**: `generateTexture` or new texture keys at runtime; generate once in `BootScene`.
+4. **Draw cost**: many separate textures break batching; prefer one atlas per family of sprites once real art lands. Big tilemaps: let layers cull (`layer.setCullPadding`) or try `TilemapGPULayer` (WebGL, one tileset).
+5. **Filters and blend modes**: glow, blur and lighting break batches; use them on few objects.
+6. **CPU logic**: line-of-sight or collision checks that loop over every entity for every shot each frame; index by tile, run less often.
 
 ## 3. Report
 
