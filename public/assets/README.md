@@ -1,6 +1,6 @@
 # Game assets
 
-Everything here is served as-is from the site root (`/assets/...`). The art is the "Toy box" pack (draft 1, flat vector, muted field palette): red for enemies, ochre for the player and allies, orange for explosives, teal for things you interact with. It is drawn from code kept in the project's art files (`art/toybox/src`), so palette or size changes are one edit there, then a re-export into this folder. Code-side keys and paths live in `src/assets.ts`.
+Everything here is served as-is from the site root (`/assets/...`). The art is the "Toy box" pack (draft 3: flat vector, square corners, muted field palette; brick and steel share one grid so they line up): red for enemies, ochre for the player and allies, orange for explosives, teal for things you interact with. It is drawn from code kept in the project's art files (`art/toybox/src`), so palette or size changes are one edit there, then a re-export into this folder. Code-side keys and paths live in `src/assets.ts`.
 
 ## Contract
 
@@ -42,7 +42,7 @@ Object types (Tiled's "Class" field) and their properties:
 | `patroller` | `axis` (`horizontal` or `vertical`), optional `facing` |
 | `barrel` | none |
 | `mine` | none: an enemy mine, armed from the start; hurts only the player tank that drives onto it |
-| `door` | `id` (string) |
+| `door` | `id` (string). The game picks `door-closed-v.png` when there are walls above and below, otherwise `door-closed.png` |
 | `switch` | `opens` (a door `id`) |
 
 Map properties: `name` (string), `parTime` (float, seconds), `ammoExplosive` (int), `ammoMines` (int).

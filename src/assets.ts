@@ -24,7 +24,8 @@ export const TEX = {
   enemyTurret: 'enemy-turret',
   turretBase: 'turret-base',
   barrel: 'barrel',
-  doorClosed: 'door-closed',
+  doorClosed: 'door-closed', // door in a horizontal wall
+  doorClosedV: 'door-closed-v', // door in a vertical wall
   doorOpen: 'door-open',
   switchOff: 'switch-off',
   switchOn: 'switch-on',
@@ -58,6 +59,7 @@ export const FILES = {
     [TEX.turretBase]: 'assets/sprites/turret-base.png',
     [TEX.barrel]: 'assets/sprites/barrel.png',
     [TEX.doorClosed]: 'assets/sprites/door-closed.png',
+    [TEX.doorClosedV]: 'assets/sprites/door-closed-v.png',
     [TEX.doorOpen]: 'assets/sprites/door-open.png',
     [TEX.switchOff]: 'assets/sprites/switch-off.png',
     [TEX.switchOn]: 'assets/sprites/switch-on.png',
@@ -122,7 +124,7 @@ export function makePlaceholderTextures(scene: Phaser.Scene): void {
     g.fillStyle(0xe0c040).fillCircle(16, 16, 5);
     g.lineStyle(2, 0x5a1612).strokeCircle(16, 16, 12);
   });
-  draw(TEX.doorClosed, TILE, TILE, (g) => {
+  for (const key of [TEX.doorClosed, TEX.doorClosedV]) draw(key, TILE, TILE, (g) => {
     g.fillStyle(0xd8a828).fillRect(0, 0, 32, 32);
     g.fillStyle(0x2a2a2a);
     for (let i = -32; i < 32; i += 10) g.fillTriangle(i, 32, i + 5, 32, i + 37, 0).fillTriangle(i, 32, i + 32, 0, i + 37, 0);

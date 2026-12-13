@@ -132,7 +132,7 @@ export class GameScene extends Phaser.Scene {
         case 'door':
           this.doors.push({
             x: s.x, y: s.y, id: String(s.props.id ?? ''), open: false,
-            sprite: img(s.x, s.y, TEX.doorClosed, DEPTH.props),
+            sprite: img(s.x, s.y, this.closedDoorTexture(s.x, s.y), DEPTH.props),
           });
           break;
         case 'switch':
@@ -579,6 +579,12 @@ export class GameScene extends Phaser.Scene {
 
   private switchAt(x: number, y: number): Switch | undefined {
     return this.switches.find((s) => s.x === x && s.y === y);
+  }
+
+  /** A door with walls above and below sits in a vertical wall; any other door uses the horizontal sprite. */
+  private closedDoorTexture(x: number, y: number): TexKey {
+    const wall = (cx: number, cy: number) => this.cellAt(cx, cy) !== 'floor';
+    return wall(x, y - 1) && wall(x, y + 1) ? TEX.doorClosedV : TEX.doorClosed;
   }
 
   private doorAt(x: number, y: number): Door | undefined {
