@@ -87,6 +87,11 @@ function onResize() {
 }
 window.addEventListener('resize', onResize);
 
+// Debug handle for playtests and perf checks (dev builds only).
+if (import.meta.env.DEV) {
+  (window as unknown as { __tanchiki: unknown }).__tanchiki = { scene, renderer, camera };
+}
+
 renderer.setAnimationLoop((time) => {
   timer.update(time);
   const turret = tank.getObjectByName('turret')!;
